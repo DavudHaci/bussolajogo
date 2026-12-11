@@ -5,6 +5,7 @@ import { COMMERCIAL_STATUS_LABELS, LICENCE_STATUS_LABELS } from "@/lib/operator-
 import { categoryLabels } from "@/lib/operator-sorting";
 import { formatDate } from "@/lib/format";
 import { ExternalLink } from "@/components/ExternalLink";
+import { operatorOutboundUrl } from "@/lib/tracking";
 import { NotConfirmed, VerifiedValue } from "@/components/operators/VerifiedValue";
 
 type Row = { label: string; render: (op: Operator) => ReactNode };
@@ -38,7 +39,14 @@ const rows: Row[] = [
       </ul>
     ),
   },
-  { label: "Domínio oficial", render: (op) => <span className="break-all">{op.officialPortugueseDomain}</span> },
+  {
+    label: "Domínio oficial",
+    render: (op) => (
+      <ExternalLink href={operatorOutboundUrl(op)} className="link break-all">
+        {op.officialPortugueseDomain}
+      </ExternalLink>
+    ),
+  },
   { label: "Métodos de pagamento", render: (op) => <VerifiedValue value={op.paymentMethods} render={(v) => v.join(", ")} /> },
   {
     label: "Apoio ao cliente",

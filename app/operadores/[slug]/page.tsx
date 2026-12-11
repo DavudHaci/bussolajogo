@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Globe2, Building2 } from "lucide-react";
-import { getOperatorBySlug, getPublishedOperators, officialOperatorUrl } from "@/lib/operators";
+import { getOperatorBySlug, getPublishedOperators } from "@/lib/operators";
+import { operatorOutboundUrl } from "@/lib/tracking";
 import { categoryLabels } from "@/lib/operator-sorting";
 import { COMMERCIAL_STATUS_LABELS } from "@/lib/operator-labels";
 import type { Operator, Verifiable } from "@/lib/schemas/operator";
@@ -156,9 +157,9 @@ export default async function OperatorPage({ params }: Params) {
                 </dt>
                 <dd className="mt-1 break-all font-mono text-text">{op.officialPortugueseDomain}</dd>
                 <dd className="mt-2 text-sm">
-                  Confirme sempre que o endereço no navegador coincide exatamente com este domínio. Esta ligação é
-                  meramente informativa e não é comercial:{" "}
-                  <ExternalLink href={officialOperatorUrl(op)}>{op.officialPortugueseDomain}</ExternalLink>
+                  Confirme sempre que o endereço no navegador coincide exatamente com este domínio. Esta ligação não é
+                  comercial; inclui apenas parâmetros que identificam este website como origem da visita:{" "}
+                  <ExternalLink href={operatorOutboundUrl(op)}>{op.officialPortugueseDomain}</ExternalLink>
                 </dd>
               </div>
             </dl>

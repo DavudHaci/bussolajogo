@@ -7,6 +7,7 @@ import type { Guide } from "@/data/guides";
 import type { RegisterEntry } from "@/data/srij-register-snapshot";
 import { findForbiddenTerms, FORBIDDEN_SCHEMA_TYPES } from "@/lib/content-language";
 import { guideWordCount } from "@/lib/guides";
+import { classifyOutboundUrl } from "@/lib/outbound-links";
 
 export type CheckResult = { id: string; level: "error" | "warning"; message: string };
 
@@ -17,6 +18,28 @@ export const MIN_GUIDE_WORDS = 200;
 /** Abaixo deste valor é emitido um aviso para aprofundar o guia. */
 export const RECOMMENDED_GUIDE_WORDS = 400;
 export const MIN_GUIDES = 12;
+
+/** Todos os URLs de um registo de operador que podem ser apresentados como ligação. */
+export function operatorUrls(op: Operator): string[] {
+  const urls = [op.regulatorySourceUrl, ...op.sources.map((s) => s.url)];
+  if (op.authorisedAffiliateUrl) urls.push(op.authorisedAffiliateUrl);
+  if (op.outboundTrackingUrl) urls.push(op.outboundTrackingUrl);
+  for (const field of [op.responsibleGamblingUrl, op.termsAndConditionsUrl, op.privacyPolicyUrl]) {
+    if (field.status === "verificado") urls.push(field.value, field.source.url);
+  }
+  for (const field of [
+    op.customerSupport,
+    op.paymentMethods,
+    op.accountConditions,
+    op.withdrawalConditions,
+    op.documentedFeatures,
+    op.documentedLimitations,
+    op.playerProtectionTools,
+  ]) {
+    if (field.status === "verificado") urls.push(field.source.url);
+  }
+  return urls;
+}
 
 function daysBetween(isoDate: string, now: Date): number {
   return Math.floor((now.getTime() - new Date(`${isoDate}T00:00:00Z`).getTime()) / 86_400_000);
@@ -68,6 +91,19 @@ export function checkData(input: {
     const text = [op.commercialDisclosure, ...op.regulatoryNotes, ...op.editorialSummary.flatMap((s) => [s.heading, ...s.paragraphs])].join(" ");
     for (const issue of findForbiddenTerms(text)) {
       err("language-pt-pt", `${op.brandName}: termo «${issue.term}» (usar «${issue.replacement}»)`);
+    }
+  }
+
+  const licensedDomains = new Set(
+    operators
+      .filter((o) => o.publicationStatus === "publicado" && o.licenceReferences.some((l) => l.status === "ativa"))
+      .map((o) => o.officialPortugueseDomain),
+  );
+  for (const op of operators.filter((o) => o.publicationStatus === "publicado")) {
+    for (const url of operatorUrls(op)) {
+      if (classifyOutboundUrl(url, licensedDomains) === "nao-autorizado") {
+        err("outbound-links", `${op.brandName}: ligação para destino não autorizado (${url}) — só entidades públicas ou operadores com licença ativa`);
+      }
     }
   }
 

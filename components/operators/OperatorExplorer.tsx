@@ -7,7 +7,6 @@ import type { Operator, OperatorCategory } from "@/lib/schemas/operator";
 import { filterOperators, sortOperators, type SortKey } from "@/lib/operator-sorting";
 import { OperatorComparisonCard } from "@/components/operators/OperatorComparisonCard";
 import { OperatorFilters, type CategoryFilter } from "@/components/operators/OperatorFilters";
-
 const MAX_COMPARE = 4;
 
 type Props = {

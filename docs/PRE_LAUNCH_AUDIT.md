@@ -11,10 +11,10 @@ Data: 2026-12-09. Executada sobre a compilação de produção local (Next.js 16
 | Auditoria de dependências | `npm audit` | 0 vulnerabilidades |
 | Tipos | `npm run typecheck` | Sem erros |
 | Lint | `npm run lint` | Sem erros nem avisos |
-| Testes unitários | `npm test` | 31/31 aprovados |
+| Testes unitários | `npm test` | 34/34 aprovados (atualizado 2026-12-10) |
 | Validação de dados | `npm run validate:data` | 0 erros, 9 avisos (guias com menos de 400 palavras) |
 | Compilação | `npm run build` | 45 rotas geradas (44 estáticas + `/comparar` dinâmica) |
-| End-to-end | `npm run test:e2e` | 38/38 aprovados |
+| End-to-end | `npm run test:e2e` | 41/41 aprovados (atualizado 2026-12-10, inclui requisitos de certificação Google para afiliados) |
 | Validação de produção | `npm run validate:production` | **FAIL** — 24 erros (esperado; ver secção 3) |
 
 ### Cobertura end-to-end
@@ -27,6 +27,7 @@ Data: 2026-12-09. Executada sobre a compilação de produção local (Next.js 16
 - Sem cloaking: `main` idêntico para Chrome, Googlebot e AdsBot, com e sem `gclid`.
 - Cabeçalhos de segurança; robots/sitemap; JSON-LD limitado a Organization/WebSite/Article/BreadcrumbList.
 - Filtros, ordenação, seleção para comparação (máx. 4), menu móvel, «Não confirmado» nas fichas.
+- Certificação Google (afiliados/agregadores): todas as ligações externas de todas as páginas são para entidades públicas ou operadores com licença ativa; rodapé com declaração de ligações, entidades e n.º de licença, responsável pelo tratamento e termos em todas as páginas; aviso 18+ e Linha 1414 visíveis no ecrã inicial.
 
 ### Não executado
 

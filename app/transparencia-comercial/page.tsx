@@ -2,8 +2,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { getPublishedOperators } from "@/lib/operators";
-import { COMMERCIAL_STATUS_LABELS } from "@/lib/operator-labels";
-import { LegalPageLayout } from "@/components/legal/LegalPageLayout";
+import { COMMERCIAL_STATUS_LABELS } from "@/lib/operator-labels";import { LegalPageLayout } from "@/components/legal/LegalPageLayout";
 
 export const metadata = pageMetadata({
   title: "Transparência comercial",
@@ -93,6 +92,14 @@ export default function CommercialTransparencyPage() {
         <li>Não há redirecionamentos automáticos, páginas intermédias enganosas nem identificadores de acompanhamento inventados.</li>
         <li>O editor não promove serviços de jogo de que seja proprietário.</li>
       </ul>
+      <h2>Parâmetros de origem nas ligações para operadores</h2>
+      <p>
+        As ligações para os domínios licenciados dos operadores incluem parâmetros UTM (<code>utm_source</code>,{" "}
+        <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code> e <code>utm_id</code>) definidos pelo
+        editor. Servem apenas para identificar este website e a campanha como origem da visita. Não são ligações de
+        afiliação, não geram comissões e não transmitem dados pessoais sobre si. O destino é sempre o domínio licenciado
+        do operador, sem redirecionamentos intermédios.
+      </p>
       <p>
         Ver também <Link href="/metodologia">Metodologia</Link> e o guia{" "}
         <Link href="/guias/como-identificamos-e-divulgamos-relacoes-comerciais">Como identificamos e divulgamos relações comerciais</Link>.

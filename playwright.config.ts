@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3100;
+const PORT = Number(process.env.E2E_PORT ?? 3217);
 
 /**
  * Os testes correm contra a compilação de produção (`npm run build` primeiro).
@@ -20,7 +20,8 @@ export default defineConfig({
   webServer: {
     command: `npx next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
+    // Nunca reutilizar: outro projeto na mesma porta faria os testes correr contra o site errado.
+    reuseExistingServer: false,
     timeout: 60_000,
   },
 });

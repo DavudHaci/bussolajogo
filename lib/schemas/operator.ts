@@ -123,6 +123,8 @@ export const operatorSchema = z
     commercialRelationshipStatus: commercialRelationshipStatusSchema,
     commercialDisclosure: z.string().min(20),
     authorisedAffiliateUrl: httpsUrl.nullable(),
+    /** Ligação com parâmetros UTM fornecida pelo editor; não é uma ligação de afiliação. */
+    outboundTrackingUrl: httpsUrl.nullable(),
     editorialSummary: z.array(editorialSectionSchema).min(2),
     sources: z.array(sourceReferenceSchema).min(1),
     editorialReviewDate: isoDate,
@@ -167,6 +169,13 @@ export const operatorSchema = z
           message: "O destino da ligação comercial deve ser o domínio .pt licenciado do operador (validar redirecionamentos manualmente)",
         });
       }
+    }
+    if (op.outboundTrackingUrl && new URL(op.outboundTrackingUrl).hostname !== op.officialPortugueseDomain) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["outboundTrackingUrl"],
+        message: "A ligação de acompanhamento tem de apontar diretamente para o domínio licenciado do operador",
+      });
     }
     if (op.approvedLogoPath && !["autorizada-por-escrito", "kit-de-afiliado-autorizado"].includes(op.logoPermissionStatus)) {
       ctx.addIssue({

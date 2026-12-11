@@ -219,6 +219,8 @@
   }
 
   .table-wrap {
+    /* Contém elementos .sr-only (absolutos) dentro da área deslizável. */
+    position: relative;
     width: 100%;
     overflow-x: auto;
     border: 1px solid var(--color-line);

@@ -78,6 +78,8 @@ test("personalizar: categorias opcionais desligadas por defeito; consentimento r
 });
 
 test("sem cloaking: conteúdo idêntico para Googlebot, utilizador normal e visitas com gclid", async ({ browser, baseURL }) => {
+  // 24 contextos de navegador; em execução paralela completa excede o limite predefinido de 30 s.
+  test.setTimeout(120_000);
   const agents = [
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
     "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",

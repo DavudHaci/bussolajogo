@@ -35,6 +35,15 @@ export function getOperatorsByCategory(category: OperatorCategory): Operator[] {
   return getPublishedOperators().filter((op) => op.authorisedCategories.includes(category));
 }
 
+/** Domínios de operadores publicados com pelo menos uma licença ativa no SRIJ. */
+export function getLicensedOutboundDomains(): ReadonlySet<string> {
+  return new Set(
+    getPublishedOperators()
+      .filter((op) => op.licenceReferences.some((l) => l.status === "ativa"))
+      .map((op) => op.officialPortugueseDomain),
+  );
+}
+
 export function officialOperatorUrl(op: Pick<Operator, "officialPortugueseDomain">): string {
   return `https://${op.officialPortugueseDomain}/`;
 }

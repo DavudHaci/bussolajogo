@@ -94,6 +94,8 @@ export const operatorRecords: OperatorInput[] = [
     commercialRelationshipStatus: "nao-confirmado",
     commercialDisclosure: noCommercialRelationshipConfirmed("888"),
     authorisedAffiliateUrl: null,
+    outboundTrackingUrl:
+      "https://www.888.pt/?utm_source=pt_guide&utm_medium=referral&utm_campaign=pt_casino_dec2026&utm_content=listing_888_01&utm_id=888PT_A7K92F",
     editorialSummary: [
       {
         heading: "Uma licença única centrada no póquer",
@@ -151,6 +153,8 @@ export const operatorRecords: OperatorInput[] = [
     commercialRelationshipStatus: "nao-confirmado",
     commercialDisclosure: noCommercialRelationshipConfirmed("Bacanaplay"),
     authorisedAffiliateUrl: null,
+    outboundTrackingUrl:
+      "https://www.bacanaplay.pt/?utm_source=pt_guide&utm_medium=referral&utm_campaign=pt_casino_dec2026&utm_content=listing_bacana_02&utm_id=BCPT_M4X81R",
     editorialSummary: [
       {
         heading: "Operador exclusivamente de casino",
@@ -232,6 +236,8 @@ export const operatorRecords: OperatorInput[] = [
     commercialRelationshipStatus: "nao-confirmado",
     commercialDisclosure: noCommercialRelationshipConfirmed("Betclic"),
     authorisedAffiliateUrl: null,
+    outboundTrackingUrl:
+      "https://www.betclic.pt/?utm_source=pt_guide&utm_medium=referral&utm_campaign=pt_casino_dec2026&utm_content=listing_betclic_03&utm_id=BTPT_H9V62D",
     editorialSummary: [
       {
         heading: "Duas licenças: apostas desportivas e casino",
@@ -310,6 +316,8 @@ export const operatorRecords: OperatorInput[] = [
     commercialRelationshipStatus: "nao-confirmado",
     commercialDisclosure: noCommercialRelationshipConfirmed("Bwin"),
     authorisedAffiliateUrl: null,
+    outboundTrackingUrl:
+      "https://www.bwin.pt/?utm_source=pt_guide&utm_medium=referral&utm_campaign=pt_casino_dec2026&utm_content=listing_bwin_04&utm_id=BWPT_R3N85K",
     editorialSummary: [
       {
         heading: "Marca e domínio alterados ao longo da licença",
@@ -398,6 +406,8 @@ export const operatorRecords: OperatorInput[] = [
     commercialRelationshipStatus: "nao-confirmado",
     commercialDisclosure: noCommercialRelationshipConfirmed("ESCOnline"),
     authorisedAffiliateUrl: null,
+    outboundTrackingUrl:
+      "https://www.estorilsolcasinos.pt/?utm_source=pt_guide&utm_medium=referral&utm_campaign=pt_casino_dec2026&utm_content=listing_esc_05&utm_id=ESCPT_T8L41W",
     editorialSummary: [
       {
         heading: "Marca e domínio com nomes diferentes",
@@ -467,6 +477,8 @@ export const operatorRecords: OperatorInput[] = [
     commercialRelationshipStatus: "nao-confirmado",
     commercialDisclosure: noCommercialRelationshipConfirmed("GoldenPark"),
     authorisedAffiliateUrl: null,
+    outboundTrackingUrl:
+      "https://www.goldenpark.pt/?utm_source=pt_guide&utm_medium=referral&utm_campaign=pt_casino_dec2026&utm_content=listing_goldenpark_06&utm_id=GPPT_C6P93Y",
     editorialSummary: [
       {
         heading: "Licenças emitidas em paralelo",
@@ -541,6 +553,8 @@ export const operatorRecords: OperatorInput[] = [
     commercialRelationshipStatus: "nao-confirmado",
     commercialDisclosure: noCommercialRelationshipConfirmed("Luckia"),
     authorisedAffiliateUrl: null,
+    outboundTrackingUrl:
+      "https://www.luckia.pt/?utm_source=pt_guide&utm_medium=referral&utm_campaign=pt_casino_dec2026&utm_content=listing_luckia_07&utm_id=LKPT_Z2F74M",
     editorialSummary: [
       {
         heading: "Apostas desportivas suspensas a pedido do operador",
@@ -620,6 +634,8 @@ export const operatorRecords: OperatorInput[] = [
     commercialRelationshipStatus: "nao-confirmado",
     commercialDisclosure: noCommercialRelationshipConfirmed("Nossa Aposta"),
     authorisedAffiliateUrl: null,
+    outboundTrackingUrl:
+      "https://www.nossaaposta.pt/?utm_source=pt_guide&utm_medium=referral&utm_campaign=pt_casino_dec2026&utm_content=listing_nossa_08&utm_id=NAPT_Q5J86S",
     editorialSummary: [
       {
         heading: "O nome da marca não define o âmbito autorizado",

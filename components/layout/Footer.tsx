@@ -6,6 +6,7 @@ import { AgeBadge } from "@/components/AgeBadge";
 import { BrandSymbol } from "@/components/layout/SiteLogo";
 import { CookiePreferencesButton } from "@/components/consent/CookiePreferencesButton";
 import { formatDate } from "@/lib/format";
+import { LicensedEntitiesNotice } from "@/components/layout/LicensedEntitiesNotice";
 
 export function Footer() {
   return (
@@ -111,12 +112,32 @@ export function Footer() {
           </div>
         </section>
 
-        <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <LicensedEntitiesNotice />
+
+        <div className="mt-8 space-y-4 border-t border-line pt-6 text-sm text-muted">
           <p>
-            © {siteConfig.CONTENT_VERIFICATION_DATE.slice(0, 4)} {siteConfig.PUBLISHER_LEGAL_NAME ?? siteConfig.WEBSITE_NAME}. Informação
-            editorial; não constitui aconselhamento jurídico ou financeiro.
+            <span>Responsável pelo tratamento de dados: </span>
+            <span className="text-text-2">{siteConfig.DATA_CONTROLLER ?? PENDING_LABEL}</span>
+            {" · "}
+            <Link href="/politica-de-privacidade" className="link">
+              Política de privacidade
+            </Link>
+            {" · "}
+            <Link href="/termos-e-condicoes" className="link">
+              Termos e condições
+            </Link>
+            {" · "}
+            <Link href="/politica-de-cookies" className="link">
+              Política de cookies
+            </Link>
           </p>
-          <CookiePreferencesButton />
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {siteConfig.CONTENT_VERIFICATION_DATE.slice(0, 4)} {siteConfig.PUBLISHER_LEGAL_NAME ?? siteConfig.WEBSITE_NAME}.
+              Informação editorial; não constitui aconselhamento jurídico ou financeiro.
+            </p>
+            <CookiePreferencesButton />
+          </div>
         </div>
       </div>
     </footer>

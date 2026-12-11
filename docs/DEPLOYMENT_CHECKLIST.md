@@ -45,6 +45,8 @@ npx playwright install chromium && npm run test:e2e
 
 ## E. Manutenção
 
+- [ ] Depois de certificado pela Google: recertificar perante qualquer alteração material (novo domínio, novo operador promovido, novo acordo de afiliação, alteração do editor, operador promovido com licença suspensa ou revogada)
+- [ ] Se um operador perder a licença ativa: retirar a ficha (`publicationStatus: "retirado"`) — a lista de ligações autorizadas e o rodapé atualizam-se automaticamente
 - [ ] Reverificação mensal do registo do SRIJ (OPERATOR_VERIFICATION)
 - [ ] `npm audit` e atualização de dependências mensal
 - [ ] Rever políticas Google e regulamentação a cada trimestre

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { Operator } from "@/lib/schemas/operator";
 import { COMMERCIAL_STATUS_LABELS } from "@/lib/operator-labels";
 import { ExternalLink } from "@/components/ExternalLink";
+import { operatorOutboundUrl } from "@/lib/tracking";
 import { OperatorLogo } from "@/components/operators/OperatorLogo";
 import { CategoryChips } from "@/components/operators/CategoryChips";
 import { LicenceList } from "@/components/operators/LicenceInformation";
@@ -62,7 +63,9 @@ export function OperatorComparisonCard({ operator: op, headingLevel = "h3", comp
             <p className="mt-1 break-words text-xs uppercase leading-snug tracking-wide text-muted">{op.legalEntity}</p>
             <p className="mt-1.5 inline-flex items-center gap-1 text-sm text-text-2">
               <Globe2 aria-hidden="true" className="h-3.5 w-3.5 text-gold" />
-              <span className="break-all">{op.officialPortugueseDomain}</span>
+              <ExternalLink href={operatorOutboundUrl(op)} className="link break-all">
+                {op.officialPortugueseDomain}
+              </ExternalLink>
             </p>
           </div>
         </div>
